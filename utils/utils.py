@@ -127,8 +127,9 @@ def get_llm(provider: str):
     """
     if provider == "aws":
         return ChatBedrock(
-            model_id="global.anthropic.claude-sonnet-4-6",
-            model_kwargs=dict(temperature=0),
+            model_id="global.anthropic.claude-sonnet-5-5",
+            # Turn off extended thinking: labs need fast, direct answers
+            model_kwargs=dict(thinking={"type": "between_tools"}),
             region_name="us-west-2",
             max_tokens=MAX_TOKENS,
         )
