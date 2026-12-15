@@ -135,16 +135,15 @@ def get_llm(provider: str):
         )
     elif provider == "google":
         return ChatGoogleGenerativeAI(
-            model="gemini-2.5-pro",
+            model="gemini-3.1-pro-preview",
             temperature=0,
             max_tokens=MAX_TOKENS,
         )
     elif provider == "microsoft":
         return AzureChatOpenAI(
             azure_endpoint="https://gai-326.openai.azure.com/",
-            azure_deployment="gpt-5.1",
+            azure_deployment="gpt-5.6-sol",
             api_version="2024-12-01-preview",
-            temperature=0,
             max_tokens=MAX_TOKENS,
         )
     else:
